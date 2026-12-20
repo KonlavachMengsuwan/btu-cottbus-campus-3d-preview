@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An illustrated study of a Blender campus reconstruction from UAV imagery and airborne LiDAR in Cottbus, Germany. Explore evidence, infill and nine matched walking views.">
+<title>BTU Cottbus Campus 3D · A visual field guide</title>
+<link rel="stylesheet" href="assets/guide.css">
+<script src="assets/guide.js" defer></script>
+</head>
+<body>
+<header><div class="bar">
+ <a class="brand" href="#top"><svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M2 25 21 15 40 25 21 36Z" fill="#155d54"/><path d="M2 18 21 8 40 18 21 29Z" fill="#8aceba" stroke="#f8f6f0" stroke-width="1.5"/><path d="M2 11 21 1 40 11 21 22Z" fill="#155d54" stroke="#f8f6f0" stroke-width="1.5"/><path d="m11 6 19 11M20 2l19 10M11 16 31 6" stroke="#72dbb7" stroke-width="1.6"/></svg><span>Campus 3D</span></a>
+ <nav aria-label="Sections"><a href="#viewer">Views</a><a href="#method">Method</a><a href="#trees">Trees</a></nav>
+</div></header>
+<main id="top">
+<section class="intro">
+ <div><p class="eyebrow">Cottbus, Germany &nbsp; / &nbsp; Blender v06</p>
+ <h1>BTU Cottbus Campus&nbsp;3D</h1></div>
+ <p class="lead">What can an airborne survey tell us about the view from the pavement? Explore the campus at two scales and see where illustration fills the gaps.</p>
+</section>
+<section id="viewer" aria-label="Interactive comparisons">
+ <div class="tools">
+  <div class="modes" role="group" aria-label="Comparison">
+   <button id="mode0" aria-pressed="true">Survey</button>
+   <button id="mode1" aria-pressed="false">Inferred walls</button>
+   <button id="mode2" aria-pressed="false">Walking views</button>
+  </div>
+  <div id="walk" hidden>
+   <button id="prev" aria-label="Previous walking view">←</button>
+   <select id="view" aria-label="Walking view"><option value="1">01 &nbsp; East along the path</option><option value="2">02 &nbsp; At the junction</option><option value="3">03 &nbsp; Across the walk</option><option value="4">04 &nbsp; West along the path</option><option value="5">05 &nbsp; Courtyard edge</option><option value="6">06 &nbsp; Horizontal bands</option><option value="7">07 &nbsp; The curved wall</option><option value="8">08 &nbsp; The end wall</option><option value="9">09 &nbsp; Along the façade</option></select>
+   <button id="next" aria-label="Next walking view">→</button>
+  </div>
+  <span id="hint">Drag the divider or use the arrow keys</span>
+ </div>
+ <figure id="frame">
+  <div id="right" class="layer"><img id="new" src="assets/views/campus.png" alt="Campus with foliage, infill and presentation lighting"><b id="rlabel">Presentation</b></div>
+  <div id="left" class="layer"><img id="old" src="assets/views/surfaces.png" alt="Terrain, roof and wall surfaces alone"><b id="llabel">Survey surfaces</b></div>
+  <i aria-hidden="true"><span>‹&nbsp; ›</span></i>
+  <input id="split" type="range" min="0" max="100" step="0.5" value="44" aria-label="Share of left image">
+ </figure>
+ <div class="under">
+  <div aria-live="polite"><h2 id="heading">One camera, two scenes</h2><p id="caption">The left side shows terrain, roofs and supported wall triangles. The right adds inferred surfaces, vegetation and studio light.</p></div>
+  <div class="stops"><button data-stop="100" id="a">Left only</button><button data-stop="50">Split</button><button data-stop="0" id="b">Right only</button></div>
+ </div>
+ <div id="legend" hidden><span>Supported walls</span><span>Inferred panels</span><span>Roofs</span><span>Terrain</span></div>
+ <noscript>Comparison controls need JavaScript. <a href="assets/views/avenue.png">Open a full-scene walking view</a>.</noscript>
+</section>
+<section class="story" id="method">
+ <div class="copy"><div><p class="eyebrow">01 &nbsp; / &nbsp; Method</p><h2>Keeping the evidence intact</h2></div>
+ <p>One Blender scene preserves observations and derived surfaces. A separate scene holds the display copies. After saving v06, a comparison with the reference confirmed that all 437 survey meshes still matched.</p></div>
+ <a href="assets/figures/workflow.svg"><img class="plate" loading="lazy" src="assets/figures/workflow.svg" alt="Four stages from screening and aligning the inputs through building surfaces and refining the views"></a>
+ <div class="copy"><div><p class="eyebrow">02 &nbsp; / &nbsp; Support</p><h2>Where ground is missing</h2></div>
+ <p>Some trees and buildings hide the ground from above. A usable colour pixel can cover a spot without enough ground returns to estimate its elevation. The terrain mesh leaves those areas open.</p></div>
+ <a href="assets/figures/coverage.svg"><img class="plate graph" loading="lazy" src="assets/figures/coverage.svg" alt="RGB covers 37.63 ha, occupied LiDAR cells 35.21 ha and supported terrain 24.26 ha"></a>
+</section>
+<section id="trees">
+ <div class="copy"><div><p class="eyebrow">03 &nbsp; / &nbsp; Vegetation</p><h2>Where the branches come from</h2></div>
+ <p>The 22 branch groups reach 2,855 canopy returns. At 21 sites the search found no supporting low returns near the proposed trunk. The lines show one possible branching pattern. The lower stems, bark and forks are illustrative.</p></div>
+ <a href="assets/figures/branches.png"><img class="plate" loading="lazy" src="assets/figures/branches.png" alt="Three canopy sections show how six v05 tip anchors per group become more than 140 per group in v06"></a>
+ <div class="copy"><div><p class="eyebrow">04 &nbsp; / &nbsp; Street level</p><h2>The view along the path</h2></div><p>The nine paired walking views omit distant sectors for comparison. This wider v06 render includes every sector. Shadows are baked into the display colours and carry no measured thermal information.</p></div>
+ <a href="assets/views/avenue.png"><img class="plate" loading="lazy" src="assets/views/avenue.png" alt="View down a tree-lined path, with illustrated trunks under a branching canopy"></a>
+</section>
+</main>
+<footer><span>BTU Cottbus Campus 3D &nbsp; · &nbsp; Doctoral research project</span><a href="#top">Back to top ↑</a></footer>
+</body></html>
